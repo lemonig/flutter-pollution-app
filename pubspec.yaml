@@ -1,0 +1,50 @@
+name: water_ops_app
+description: "水质运维 App —— 水环境监测站点运维（待办/提醒/看板/填报）"
+publish_to: 'none'
+version: 0.3.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # 状态管理 & 路由
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
+
+  # 网络 & 序列化
+  dio: ^5.11.1
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+
+  # 图表
+  fl_chart: ^1.3.1
+
+  # 本地存储
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # 工具
+  intl: ^0.20.3
+  amap_map: ^1.0.15
+  x_amap_base: ^1.0.3
+
+  # 附录H 第三方检测报告：选 PDF + 调系统应用打开
+  file_picker: ^10.0.0
+  open_filex: ^4.5.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.17.1
+  freezed: ^4.0.3
+  json_serializable: ^6.15.2
+
+flutter:
+  uses-material-design: true

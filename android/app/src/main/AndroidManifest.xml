@@ -1,0 +1,89 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 调用 app-service / szjc 接口（原先只在 debug 清单里声明，release 包会连不上网） -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 接单打卡定位：仅在高精度定位场景使用；未授权时接单页会引导去设置 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 高德定位 SDK 辅助定位（网络/基站/WiFi）所需 -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+
+    <!-- usesCleartextTraffic：内网测试期后端是 http（非 https），release 包也必须允许明文，
+         正式对外发布前应改为 https 并移除该属性 -->
+    <application
+        android:label="水质运维"
+        android:name=".PushApplication"
+        android:usesCleartextTraffic="true"
+        android:icon="@mipmap/ic_launcher">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+
+        <!-- 高德地图 / 定位 Key（Android Key：需绑定包名 com.pcxx.water_ops_app + 签名 SHA1）
+             与 lib/core/config/app_config.dart 中的 amapKey 保持一致 -->
+        <meta-data
+            android:name="com.amap.api.v2.apikey"
+            android:value="c83f7144105be5287b6222d30e32c03b" />
+
+        <!-- 高德定位 SDK 的常驻服务：不声明会报 "APSService not found"，
+             网络/基站辅助定位与逆地理会退化，只剩纯 GPS -->
+        <service
+            android:name="com.amap.api.location.APSService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- 阿里云移动推送：消息/通知回调接收器。
+             AppKey/AppSecret 不在此声明，由 Gradle 注入 BuildConfig，
+             未配置时客户端自动降级，避免空值导致初始化异常。 -->
+        <receiver
+            android:name=".AppMessageReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.alibaba.sdk.android.push.RECEIVE" />
+                <action android:name="com.alibaba.push2.action.NOTIFICATION_OPENED" />
+                <action android:name="com.alibaba.push2.action.NOTIFICATION_REMOVED" />
+            </intent-filter>
+        </receiver>
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- 附录H 检测报告：open_filex 调系统应用打开 PDF，Android 11+ 需声明可见性 -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:mimeType="application/pdf"/>
+        </intent>
+    </queries>
+</manifest>
