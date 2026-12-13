@@ -1,6 +1,11 @@
 # iOS 16.0 起步（与 Runner.xcodeproj 的 IPHONEOS_DEPLOYMENT_TARGET 一致）
 platform :ios, '16.0'
 
+# 官方 CDN 会把 podspec 301 到 cdn.jsdelivr.net，本机网络不可达，故改用 gitee 的 Specs 镜像。
+# 本地仓库：~/.cocoapods/repos/gitee-specs（已 pod repo add，5.2 GB）
+# 网络恢复后想回到官方源：删掉下面这行并执行 pod repo update 即可，其余不用改。
+source 'https://gitee.com/mirrors/CocoaPods-Specs.git'
+
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 

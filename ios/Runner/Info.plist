@@ -35,6 +35,10 @@
 	<string>cc915dfb5e5ac37941661229820897c8</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
+		<!-- 离线开发：允许访问本机 / 局域网内的 Mock 服务（http）。
+		     仅放行本地网络，不影响公网 https 的默认策略 -->
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
 		<key>NSExceptionDomains</key>
 		<dict>
 			<key>192.168.168.9</key>
@@ -48,6 +52,8 @@
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>用于巡检打卡定位、判定是否到达站点，以及在地图上显示您的位置。</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>用于连接本地调试服务（离线开发环境），正式环境不访问局域网设备。</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
