@@ -20,8 +20,9 @@ import UIKit
 final class AmapLocationBridge: NSObject {
   static let channelName = "com.pcxx.water_ops_app/amap_location"
 
-  /// 单次定位超时，与 Dart 侧 15s 上限对齐（留 2~3s 给结果回传）
-  private static let locateTimeoutSeconds: TimeInterval = 12
+  /// 单次定位超时，与 Dart 侧 15s 上限对齐（留 2~3s 给结果回传）。
+  /// 注意：AMapLocationManager.locationTimeout / reGeocodeTimeout 是 NSInteger（秒），不是 TimeInterval。
+  private static let locateTimeoutSeconds: Int = 12
 
   /// 通道与桥都随 App 生命周期常驻（对齐 Kotlin 的 object 单例语义），
   /// channel → handler 闭包 → bridge → channel 的循环引用是有意的。
@@ -120,22 +121,25 @@ final class AmapLocationBridge: NSObject {
         "accuracy": location.horizontalAccuracy,
         // 高德 iOS SDK 输出即 GCJ-02，站点坐标同基准，不做转换
         "coordType": "GCJ02",
-        // iOS 15+ 可识别模拟位置（电脑/外设注入）
-        "isMock": location.sourceInformation?.isSimulatedByOtherAppOwner ?? false,
+        // iOS 15+ 可识别模拟位置：软件注入 或 外设注入
+        // （CLLocationSourceInformation 只有 isSimulatedBySoftware / isProducedByAccessory 两个属性）
+        "isMock": (location.sourceInformation?.isSimulatedBySoftware ?? false)
+          || (location.sourceInformation?.isProducedByAccessory ?? false),
         "locationType": 0, // Dart 侧暂未消费，占位对齐契约
       ]
       if let re = reGeocode {
         // address =「省市区+道路门牌」全称；POI 名当「位置描述」（XX大厦附近），
         // 前端优先展示后者，与 Android 的 address/description 分工一致。
+        // 注意：ObjC 属性名是 POIName / AOIName，Swift 导入后会变成 poiName / aoiName
         payload["address"] = re.formattedAddress
-        payload["locationDescribe"] = re.POIName
+        payload["locationDescribe"] = re.poiName
         payload["province"] = re.province
         payload["city"] = re.city
         payload["district"] = re.district
         payload["street"] = re.street
         payload["streetNumber"] = re.number
-        payload["poiName"] = re.POIName
-        payload["aoiName"] = re.AOIName
+        payload["poiName"] = re.poiName
+        payload["aoiName"] = re.aoiName
         payload["adCode"] = re.adcode
       }
       safeReply(payload)
