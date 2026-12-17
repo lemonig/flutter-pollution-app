@@ -1,6 +1,6 @@
 # 07 开发需求文档：iOS 适配 + 离线可开发
 
-> 版本 v1.0　日期：2026-12-13
+> 版本 v1.1　日期：2026-12-17（v1.1：Xcode 27.3 已安装、CocoaPods 已就绪，更新 §1 与 §6 依赖状态；范围与验收不变）
 > 关联：`01`–`05`（原计划，基于"能访问内网 + Windows 开发机"前提）
 > 本文**取代原前提**：开发机改为本机 Mac，且**内网后端不可达**。
 > 工程：`flutter-pollution-app`（`water_ops_app` 0.3.0+1，Flutter 3.47.9 / Dart 3.13.7）
@@ -12,7 +12,7 @@
 | 事实 | 影响 |
 |---|---|
 | 后端 `http://192.168.168.9:18080/api/app/v1` 从本机不可达 | 真机／模拟器登录必然失败，**无法直接联调真实业务** |
-| 本机为 macOS 15.8.3 arm64，Flutter 3.47.9 已就绪 | 具备 iOS 编译能力，只差 Xcode |
+| 本机为 macOS 27.3 arm64，Flutter 3.47.9、**Xcode 27.3** 均已就绪 | 具备 iOS 编译能力；尚缺模拟器 runtime 与真机 |
 | 工程仅 `auth` 模块有本地 Mock（`mock_auth_repository.dart`），其余模块直连后端 | 光靠现有 Mock 只能"假登录"，进首页后全部报错 |
 | `ios/` 目录已按 `03` 文档完成代码侧改造（Swift 桥／Info.plist／Podfile），但**从未 `pod install`、从未编译** | 代码是"未验证态"，必须在本机跑通才算完成 |
 
@@ -119,12 +119,14 @@
 | 依赖 | 状态 | 阻塞 |
 |---|---|---|
 | Flutter 3.47.9 | ✅ 就绪 | — |
-| CocoaPods | ⏳ 安装中 | 阻塞 `pod install` |
-| **Xcode 16.x** | ❌ 未安装 | **完全阻塞 iOS 编译**，需用户安装 |
-| Apple ID | 未知 | 免费账号可真机调试；分发需付费账号 |
+| CocoaPods 1.17.0 | ✅ 已安装（gem 在外置盘） | — |
+| Xcode 27.3（27C47） | ✅ 已安装 | `xcode-select` 未切换（用 `DEVELOPER_DIR` 绕过，建议执行一次 `sudo xcode-select --switch`） |
+| iOS 模拟器 runtime | ❌ 未安装 | 不装也能编译；只影响模拟器点界面，**不影响真机** |
+| Apple ID | 未知 | 免费账号可装真机（7 天）；分发需付费账号 |
 | 高德 iOS Key | ✅ `cc915dfb5e5ac37941661229820897c8`（Bundle ID `com.pcxx.waterOpsApp`） | 需在真机验证是否报 `INVALID_USER_SCODE` |
-| iPhone 真机 | 未连接 | 阻塞定位／地图验证 |
+| iPhone 真机 | ❌ 未连接 | 阻塞定位／地图真机验证 |
 | 内网后端 | ❌ 不可达 | 由 R1 Mock 顶替 |
+| `pod install` | ⚠️ 差最后一步 | 官方 CDN 已被 gitee 镜像替代；GitHub HTTPS 被拦，需用 SSH 改写（`06` 5.2 解法 d） |
 
 ---
 
@@ -148,6 +150,8 @@
 | Q2 | 有没有 iPhone 真机（iOS 16+）可以长期占用？ | 定位与地图**只能**真机验证 |
 | Q3 | 内网什么时候能通？是否可申请 VPN 或临时固定 IP？ | 决定 Mock 是临时手段还是整个开发期方案 |
 | Q4 | Mock 数据要不要与真实后端工单号／站点名一致？ | 影响演示可信度与后续联调对照 |
+| Q5 | 有 iPhone 真机吗（iOS 16+）？能长期插在这台 Mac 上吗？ | 没有真机则定位桥只能停在"编译通过"，无法验收 |
+| Q6 | 有付费 Apple 开发者账号吗（Team ID）？ | 决定最后一步是"免费账号直装"还是"Ad Hoc ipa" |
 
 ---
 
