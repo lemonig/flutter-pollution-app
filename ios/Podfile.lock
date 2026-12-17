@@ -1,0 +1,44 @@
+PODS:
+  - AMap3DMap (11.3.300):
+    - AMapFoundation (>= 1.9.0)
+  - amap_map (1.0.8):
+    - AMap3DMap
+    - Flutter
+  - AMapFoundation (1.9.5)
+  - AMapLocation (2.12.2):
+    - AMapFoundation (>= 1.9.0)
+  - Flutter (1.0.0)
+  - open_filex (0.0.2):
+    - Flutter
+
+DEPENDENCIES:
+  - amap_map (from `.symlinks/plugins/amap_map/ios`)
+  - AMapLocation
+  - Flutter (from `Flutter`)
+  - open_filex (from `.symlinks/plugins/open_filex/ios`)
+
+SPEC REPOS:
+  https://gitee.com/mirrors/CocoaPods-Specs.git:
+    - AMap3DMap
+    - AMapFoundation
+    - AMapLocation
+
+EXTERNAL SOURCES:
+  amap_map:
+    :path: ".symlinks/plugins/amap_map/ios"
+  Flutter:
+    :path: Flutter
+  open_filex:
+    :path: ".symlinks/plugins/open_filex/ios"
+
+SPEC CHECKSUMS:
+  AMap3DMap: 9fd98e5513384849a34c56804bfcad5a425f6e1c
+  amap_map: a681a1441e8b707efafde356c3cd388148495524
+  AMapFoundation: e3561d544295f0a59470cd1396985f5f7a15d8aa
+  AMapLocation: 0a44d96a4d9698ecb70560d2cc47d6f49c191ad8
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
+  open_filex: 432f3cd11432da3e39f47fcc0df2b1603854eff1
+
+PODFILE CHECKSUM: 45cc513ad0554fb908d6bef17c31123f113cb583
+
+COCOAPODS: 1.17.0
